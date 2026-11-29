@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --theme-canvas: #f6f7f9;
+  --theme-card: #ffffff;
+  --theme-subtle: #f8fafc;
+  --theme-input: #ffffff;
+  --theme-muted-surface: #f1f5f9;
+  --theme-hover: #f1f5f9;
+  --theme-desk: #eaecef;
+  --theme-desk-bar: rgba(234, 236, 239, 0.92);
+  --theme-border: #e2e8f0;
+  --theme-border-strong: #cbd5e1;
+  --theme-border-subtle: #f1f5f9;
+  --theme-ink: #0f172a;
+  --theme-ink-secondary: #334155;
+  --theme-ink-muted: #64748b;
+  --theme-ink-faint: #94a3b8;
+  --theme-accent: #1d4ed8;
+  --theme-accent-hover: #1e40af;
+  --theme-accent-soft: rgba(29, 78, 216, 0.08);
+  --theme-accent-soft-hover: rgba(29, 78, 216, 0.14);
+  --theme-accent-border: rgba(37, 99, 235, 0.35);
+  --theme-accent-ink: #1d4ed8;
+  --theme-inverted-bg: #0f172a;
+  --theme-inverted-ink: #ffffff;
+  --theme-scroll: #cbd5e1;
+  --theme-scroll-hover: #94a3b8;
+}
+
+html.dark {
+  color-scheme: dark;
+  --theme-canvas: #090d16;
+  --theme-card: #111827;
+  --theme-subtle: #161f30;
+  --theme-input: #1a2335;
+  --theme-muted-surface: #1e293b;
+  --theme-hover: #1e293b;
+  --theme-desk: #0f1623;
+  --theme-desk-bar: rgba(15, 22, 35, 0.92);
+  --theme-border: #1f2937;
+  --theme-border-strong: #334155;
+  --theme-border-subtle: #1a2333;
+  --theme-ink: #f8fafc;
+  --theme-ink-secondary: #cbd5e1;
+  --theme-ink-muted: #94a3b8;
+  --theme-ink-faint: #64748b;
+  --theme-accent: #2563eb;
+  --theme-accent-hover: #1d4ed8;
+  --theme-accent-soft: rgba(59, 130, 246, 0.16);
+  --theme-accent-soft-hover: rgba(59, 130, 246, 0.24);
+  --theme-accent-border: rgba(96, 165, 250, 0.4);
+  --theme-accent-ink: #60a5fa;
+  --theme-inverted-bg: #2563eb;
+  --theme-inverted-ink: #ffffff;
+  --theme-scroll: #334155;
+  --theme-scroll-hover: #475569;
+}
+
+html.gray {
+  color-scheme: light;
+  --theme-canvas: #dfe3e8;
+  --theme-card: #eceff2;
+  --theme-subtle: #e4e8ed;
+  --theme-input: #f4f6f8;
+  --theme-muted-surface: #dadfe6;
+  --theme-hover: #dce1e8;
+  --theme-desk: #d1d6de;
+  --theme-desk-bar: rgba(209, 214, 222, 0.92);
+  --theme-border: #c5ccd6;
+  --theme-border-strong: #aeb7c4;
+  --theme-border-subtle: #dde2e8;
+  --theme-ink: #0f172a;
+  --theme-ink-secondary: #334155;
+  --theme-ink-muted: #475569;
+  --theme-ink-faint: #64748b;
+  --theme-accent: #1d4ed8;
+  --theme-accent-hover: #1e40af;
+  --theme-accent-soft: rgba(29, 78, 216, 0.1);
+  --theme-accent-soft-hover: rgba(29, 78, 216, 0.16);
+  --theme-accent-border: rgba(37, 99, 235, 0.35);
+  --theme-accent-ink: #1d4ed8;
+  --theme-inverted-bg: #1e293b;
+  --theme-inverted-ink: #ffffff;
+  --theme-scroll: #aeb7c4;
+  --theme-scroll-hover: #94a3b8;
+}
+
+@theme inline {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: var(--theme-canvas);
+  --color-card: var(--theme-card);
+  --color-subtle: var(--theme-subtle);
+  --color-input: var(--theme-input);
+  --color-muted-surface: var(--theme-muted-surface);
+  --color-surface-hover: var(--theme-hover);
+  --color-desk: var(--theme-desk);
+  --color-desk-bar: var(--theme-desk-bar);
+  --color-line: var(--theme-border);
+  --color-line-strong: var(--theme-border-strong);
+  --color-line-subtle: var(--theme-border-subtle);
+  --color-ink: var(--theme-ink);
+  --color-ink-secondary: var(--theme-ink-secondary);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-faint: var(--theme-ink-faint);
+  --color-brand: var(--theme-accent);
+  --color-brand-hover: var(--theme-accent-hover);
+  --color-brand-soft: var(--theme-accent-soft);
+  --color-brand-soft-hover: var(--theme-accent-soft-hover);
+  --color-brand-border: var(--theme-accent-border);
+  --color-brand-ink: var(--theme-accent-ink);
+  --color-inverted: var(--theme-inverted-bg);
+  --color-inverted-ink: var(--theme-inverted-ink);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean custom scrollbars for editor & preview panes */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: var(--theme-scroll);
+  border-radius: 3px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-scroll-hover);
+}
+
+/* Print-ready invoice isolation */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .print-sheet-wrapper {
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Remix Ledgerline — Freelance Invoice Generator \u0026 Tracker",
+  "description": "Create print-ready client invoices with live preview, automatic tax and discount calculation, PDF export, and Draft, Sent, and Paid status tracking.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

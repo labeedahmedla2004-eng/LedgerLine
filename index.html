@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerline — Freelance Invoice Generator & Tracker</title>
+    <meta name="description" content="Create print-ready client invoices with live preview, automatic tax and discount calculation, PDF export, and Draft, Sent, and Paid status tracking." />
+    <meta property="og:title" content="Ledgerline — Freelance Invoice Generator & Tracker" />
+    <meta property="og:description" content="Create print-ready client invoices with live preview, automatic tax and discount calculation, PDF export, and Draft, Sent, and Paid status tracking." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ledgerline_theme_v1');
+          if (t === 'dark' || t === 'gray') {
+            document.documentElement.classList.add(t);
+            document.documentElement.dataset.theme = t;
+          } else {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-brand-soft selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
